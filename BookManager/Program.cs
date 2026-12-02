@@ -1,18 +1,11 @@
 using BookManager.Application.Interface;
 using BookManager.Components;
-using BookManager.Infrastructure.Repository.RestRepository;
+using BookManager.Infrastructure;
 using BookManager.Client.Authentication;
 using Microsoft.AspNetCore.Components.Authorization; 
 
 var builder = WebApplication.CreateBuilder(args);
-
-
-builder.Services.AddScoped<IUserRepository, RestUserRepository>();
-builder.Services.AddScoped<IAuthorRepository, RestAuthorRepository>();
-builder.Services.AddScoped<ICategoryRepository, RestCategoryRepository>();
-builder.Services.AddScoped<IBookRepository, RestBookRepository>();
-builder.Services.AddScoped<IFileRepository, RestFileRepository>();
-
+builder.Services.AddRestInjection();
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveWebAssemblyComponents();

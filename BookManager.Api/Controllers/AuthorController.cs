@@ -1,6 +1,6 @@
 ﻿using BookManager.Application.Interface;
 using Microsoft.AspNetCore.Mvc;
-using BookManager.Domain.Model.Book;
+using BookManager.Domain.Model.Books;
 
 namespace BookManager.Api.Controllers
 {

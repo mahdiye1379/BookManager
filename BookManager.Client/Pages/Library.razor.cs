@@ -1,4 +1,4 @@
-using BookManager.Domain.Model.Book;
+using BookManager.Domain.Model.Books;
 using Microsoft.AspNetCore.Components;
 
 namespace BookManager.Client.Pages

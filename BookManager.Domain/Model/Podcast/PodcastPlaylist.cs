@@ -1,4 +1,4 @@
-﻿namespace BookManager.Domain.Model.Podcast
+﻿namespace BookManager.Domain.Model.Podcasts
 {
     public class PodcastPlaylist
     {

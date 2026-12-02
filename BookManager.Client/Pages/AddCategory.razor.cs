@@ -5,7 +5,7 @@ namespace BookManager.Client.Pages
 {
     public partial class AddCategory : ComponentBase
     {
-        Domain.Model.Book.Category Category = new();
+        Domain.Model.Books.Category Category = new();
 
         private string FormMessage { get; set; } = "";
 
@@ -33,7 +33,7 @@ namespace BookManager.Client.Pages
         private async Task GetCategory()
         {
 
-            Domain.Model.Book.Category? category = await CategoryRepository.GetOne(Id.Value);
+            Domain.Model.Books.Category? category = await CategoryRepository.GetOne(Id.Value);
 
             if (category == null)
                 return;

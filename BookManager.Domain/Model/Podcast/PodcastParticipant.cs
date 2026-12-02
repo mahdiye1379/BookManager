@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace BookManager.Domain.Model.Podcast
+namespace BookManager.Domain.Model.Podcasts
 {
     public class PodcastParticipant
     {

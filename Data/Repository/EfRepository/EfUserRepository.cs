@@ -1,7 +1,7 @@
 ﻿using BookManager.Domain.DTO;
 using BookManager.Application.Interface;
 using Microsoft.EntityFrameworkCore;
-using BookManager.Domain.Model.User;
+using BookManager.Domain.Model.Users;
 
 namespace BookManager.Infrastructure.Repository.EfRepository
 {

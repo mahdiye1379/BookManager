@@ -1,4 +1,4 @@
-﻿namespace BookManager.Domain.Model.Book
+﻿namespace BookManager.Domain.Model.Books
 {
     public class Book
     {

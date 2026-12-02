@@ -1,6 +1,6 @@
-﻿using BookManager.Domain.Model.Book;
+﻿using BookManager.Domain.Model.Books;
 using Microsoft.AspNetCore.Components;
-using CategoryModel = BookManager.Domain.Model.Book.Category;
+using CategoryModel = BookManager.Domain.Model.Books.Category;
 
 namespace BookManager.Client.Pages
 {

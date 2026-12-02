@@ -11,10 +11,7 @@ builder.Services.AddControllers();
 
 builder.Services.AddDbContext<BookManager_DbContext>(option=>option.UseSqlServer
     ("Server=localhost;Database=BookManager;User ID=sa;Password=omidOMID$12345;Encrypt=True;TrustServerCertificate=True;"));
-builder.Services.AddScoped<IAuthorRepository,EfAuthorRepository>();
-builder.Services.AddScoped<ICategoryRepository,EfCategoryRepository>();
-builder.Services.AddScoped<IBookRepository,EfBookRepository>();
-builder.Services.AddScoped<IUserRepository,EfUserRepository>();
+builder.Services.AddEfInjection();
 
 builder.Services.AddCors(options =>
 {
@@ -27,6 +24,7 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services.AddInfrastructureIdentity();
 var app = builder.Build();
 
 app.UseCors("BlazorClient");

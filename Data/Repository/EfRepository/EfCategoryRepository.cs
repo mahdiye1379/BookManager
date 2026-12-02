@@ -1,5 +1,5 @@
 ﻿using BookManager.Application.Interface;
-using BookManager.Domain.Model.Book;
+using BookManager.Domain.Model.Books;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookManager.Infrastructure.Repository.EfRepository

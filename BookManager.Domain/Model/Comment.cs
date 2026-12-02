@@ -1,11 +1,14 @@
-﻿namespace BookManager.Domain.Model
+﻿using BookManager.Domain.Model.Books;
+using BookManager.Domain.Model.Podcasts;
+using BookManager.Domain.Model.Users;
+
+namespace BookManager.Domain.Model
 {
     public class Comment
     {
         public Guid Id { get; set; }
-        public string CommentDescription { get; set; }
+        public string Text { get; set; }
         public Guid UserId { get; set; }
-        public User User { get; set; }
         public Guid? ParentCommentID { get; set; }
         public Comment? ParentComment { get; set; }
         public ICollection<Comment>? Replies { get; set; } = new List<Comment>();
