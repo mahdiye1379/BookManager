@@ -1,7 +1,7 @@
 ﻿using BookManager.Domain.DTO;
 using BookManager.Application.Interface;
 using Microsoft.EntityFrameworkCore;
-using BookManager.Domain.Model.Users;
+using BookManager.Infrastructure.Users.Domain;
 
 namespace BookManager.Infrastructure.Repository.EfRepository
 {
@@ -15,11 +15,11 @@ namespace BookManager.Infrastructure.Repository.EfRepository
 
         public async Task<(bool, string)> Login(LoginDto loginDto)
         {
-            User? user = await _dbContext.Users.FirstOrDefaultAsync(x => x.UserName == loginDto.UserName && x.Password == loginDto.Password);
-            if (user is null)
-            {
-                return (false, "اطلاعات ورود درست نیست");
-            }
+            //ApplicationUser? user = await _dbContext.Users.FirstOrDefaultAsync(x => x.UserName == loginDto.UserName && x.Password == loginDto.Password);
+            //if (user is null)
+            //{
+            //    return (false, "اطلاعات ورود درست نیست");
+            //}
             return (true, ",وارد شدید");
         }
 
@@ -28,21 +28,21 @@ namespace BookManager.Infrastructure.Repository.EfRepository
             string RegisterMsg = "";
             bool IsFresh = false;
 
-            User? UserDb_Email = _dbContext.Users.FirstOrDefault(x => x.Email == registerDTO.Email);
+            ApplicationUser? UserDb_Email = _dbContext.Users.FirstOrDefault(x => x.Email == registerDTO.Email);
             if (UserDb_Email is not null)
             {
                 RegisterMsg += " ,ایمیل";
                 IsFresh = true;
             }
 
-            User? UserDb_UserName = _dbContext.Users.FirstOrDefault(x => x.UserName == registerDTO.UserName);
+            ApplicationUser? UserDb_UserName = _dbContext.Users.FirstOrDefault(x => x.UserName == registerDTO.UserName);
             if (UserDb_Email is not null)
             {
                 RegisterMsg += " ,نام کاربری";
                 IsFresh = true;
             }
 
-            User? UserDb_Phone = _dbContext.Users.FirstOrDefault(x => x.PhoneNumber == registerDTO.PhoneNumber);
+            ApplicationUser? UserDb_Phone = _dbContext.Users.FirstOrDefault(x => x.PhoneNumber == registerDTO.PhoneNumber);
             if (UserDb_Email is not null)
             {
                 RegisterMsg += " ,شماره موبایل";
@@ -54,10 +54,9 @@ namespace BookManager.Infrastructure.Repository.EfRepository
                 return ($"{RegisterMsg} , از قبل وجود دارد",true);
             }
 
-            User user = new()
+            ApplicationUser user = new()
             {
                 Email = registerDTO.Email,
-                Password = registerDTO.Password,
                 PhoneNumber = registerDTO.PhoneNumber,
                 UserName = registerDTO.UserName,
                 IsActive = false,

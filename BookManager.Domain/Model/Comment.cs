@@ -1,6 +1,5 @@
 ﻿using BookManager.Domain.Model.Books;
 using BookManager.Domain.Model.Podcasts;
-using BookManager.Domain.Model.Users;
 
 namespace BookManager.Domain.Model
 {

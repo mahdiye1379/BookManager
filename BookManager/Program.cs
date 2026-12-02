@@ -2,7 +2,8 @@ using BookManager.Application.Interface;
 using BookManager.Components;
 using BookManager.Infrastructure;
 using BookManager.Client.Authentication;
-using Microsoft.AspNetCore.Components.Authorization; 
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Authorization;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRestInjection();
