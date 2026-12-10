@@ -1,4 +1,4 @@
-﻿namespace BookManager.Infrastructure
+﻿namespace BookManager.ApiClient
 {
     public class Config
     {

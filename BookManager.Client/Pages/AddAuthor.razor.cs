@@ -1,4 +1,4 @@
-﻿using BookManager.Domain.Model.Books;
+﻿using BookManager.Contracts;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
@@ -8,7 +8,7 @@ namespace BookManager.Client.Pages
 {
     public partial class AddAuthor : ComponentBase
     {
-        public Author Author = new Author();
+        public AuthorDTO Author = new AuthorDTO();
         private string FormMessage = "";
         private string SaveButtonText = "";
         private bool IsSuccess;
@@ -33,7 +33,7 @@ namespace BookManager.Client.Pages
           
          private async Task GetAuthor() {
 
-            Author? author = await AuthorRepository.GetOne(Id.Value);
+            AuthorDTO? author = await AuthorRepository.GetOne(Id.Value);
 
             if (author == null)
                 return;

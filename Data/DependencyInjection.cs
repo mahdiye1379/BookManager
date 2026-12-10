@@ -13,7 +13,7 @@ namespace BookManager.Infrastructure
         public static IServiceCollection AddRestInjection(this IServiceCollection services)
         {
             services.AddScoped<IUserRepository, RestUserRepository>();
-            services.AddScoped<IAuthorRepository, RestAuthorRepository>();
+            services.AddScoped<IAuthorApiClient, RestAuthorRepository>();
             services.AddScoped<ICategoryRepository, RestCategoryRepository>();
             services.AddScoped<IBookRepository, RestBookRepository>();
             services.AddScoped<IFileRepository, RestFileRepository>();
@@ -23,7 +23,7 @@ namespace BookManager.Infrastructure
 
         public static IServiceCollection AddEfInjection(this IServiceCollection services)
         {
-            services.AddScoped<IAuthorRepository, EfAuthorRepository>();
+            services.AddScoped<IAuthorApiClient, EfAuthorRepository>();
             services.AddScoped<ICategoryRepository, EfCategoryRepository>();
             services.AddScoped<IBookRepository, EfBookRepository>();
             services.AddScoped<IUserRepository, EfUserRepository>();

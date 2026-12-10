@@ -1,4 +1,4 @@
-using BookManager.Domain.Model.Books;
+using BookManager.Contracts;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 
@@ -12,14 +12,14 @@ namespace BookManager.Client.Pages
         public bool IsEdit => id is null ? false : true;
 
         public string Message { get; set; } 
-        public Book UiBook { get; set; } = new();
-        public Domain.Model.Books.Category category { get; set; } = new();
+        public BookDTO UiBook { get; set; } = new();
+        public CategoryDTO category { get; set; } = new();
 
         private bool IsUploadingPdf, IsUploadingCover;
 
-        public List<Author>? Authors { get; set; } = new();
+        public List<AuthorDTO>? Authors { get; set; } = new();
 
-        public List<Domain.Model.Books.Category>? Categories { get; set; } = new();
+        public List<CategoryDTO>? Categories { get; set; } = new();
 
         long maxFileSize = 104857600;
 
@@ -30,14 +30,12 @@ namespace BookManager.Client.Pages
 
             if(IsEdit is true)
             {
-               Book? ServerBook = await bookRepository.GetOne(id.Value);
+               BookDTO? ServerBook = await bookRepository.GetOne(id.Value);
 
-                UiBook.AuthorId = ServerBook.AuthorId;
                 UiBook.Summery = ServerBook.Summery;
                 UiBook.CurrentReadingPage = ServerBook.CurrentReadingPage;
                 UiBook.FilePath = ServerBook.FilePath;
                 UiBook.TotalPage = ServerBook.TotalPage;
-                UiBook.CategoryId = ServerBook.CategoryId;
                 UiBook.Cover = ServerBook.Cover;
                 UiBook.ID = ServerBook.ID;
                 UiBook.LastUpdate = ServerBook.LastUpdate;
@@ -109,10 +107,10 @@ namespace BookManager.Client.Pages
         
         public void EditAuthor()
         {
-            if (UiBook.AuthorId == Guid.Empty)
+            if (UiBook.Author.ID == Guid.Empty)
                 return;
 
-            Navigation.NavigateTo($"/author/add/{UiBook.AuthorId}");
+            Navigation.NavigateTo($"/author/add/{UiBook.Author.ID}");
         }
 
         public void AddCategory()
@@ -122,10 +120,10 @@ namespace BookManager.Client.Pages
 
         public void EditCategory()
         {
-            if (UiBook.CategoryId == Guid.Empty)
+            if (UiBook.Category.ID == Guid.Empty)
                 return;                     
 
-            Navigation.NavigateTo($"/AddCategory/{UiBook.CategoryId}");
+            Navigation.NavigateTo($"/AddCategory/{UiBook.Category.ID}");
         }       
 
     }

@@ -2,7 +2,7 @@
 
 namespace BookManager.Application.Interface
 {
-    public interface IAuthorRepository
+    public interface IAuthorApiClient
     {
         public Task<List<Author?>> GetAuthors();
         public Task<(bool, string)> SaveAuthor(Author author);

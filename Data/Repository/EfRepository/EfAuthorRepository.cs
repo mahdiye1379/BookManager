@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BookManager.Infrastructure.Repository.EfRepository
 {
-    public class EfAuthorRepository : IAuthorRepository
+    public class EfAuthorRepository : IAuthorApiClient
     {
         private BookManager_DbContext _dbContext;
 

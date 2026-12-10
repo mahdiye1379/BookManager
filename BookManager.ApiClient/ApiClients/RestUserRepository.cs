@@ -1,9 +1,9 @@
 ﻿using BookManager.Domain.DTO;
-using BookManager.Application.Interface;
 using System.Net;
 using System.Net.Http.Json;
+using BookManager.ApiClient.Interface;
 
-namespace BookManager.Infrastructure.Repository.RestRepository
+namespace BookManager.ApiClient.ApiClients
 {
     public class RestUserRepository : IUserRepository
     {

@@ -1,6 +1,6 @@
-﻿using BookManager.Application.Interface;
+﻿using BookManager.ApiClient.Interface;
 
-namespace BookManager.Infrastructure.Repository.RestRepository
+namespace BookManager.ApiClient.ApiClients
 {
 
     public class RestFileRepository : IFileRepository

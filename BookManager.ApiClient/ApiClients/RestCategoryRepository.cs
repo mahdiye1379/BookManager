@@ -1,10 +1,9 @@
-﻿
-using BookManager.Application.Interface;
+﻿using BookManager.ApiClient.Interface;
 using BookManager.Domain.Model.Books;
 using System.Net;
 using System.Net.Http.Json;
 
-namespace BookManager.Infrastructure.Repository.RestRepository
+namespace BookManager.ApiClient.ApiClients
 {
     public class RestCategoryRepository : ICategoryRepository
     {
